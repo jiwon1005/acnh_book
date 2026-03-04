@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>🌿 모동숲 도감</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Poor+Story&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 배경 구름 -->
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+
+  <!-- 헤더 (검색창 포함 / 상단 고정) -->
+  <header class="header">
+    <div class="header-title">
+      <span class="leaf">🌿</span>
+      모동숲 도감
+    </div>
+    <div class="search-bar">
+      <input
+        class="search-input"
+        type="text"
+        id="searchInput"
+        placeholder="이름 또는 초성으로 검색 (예: ㅋㅋㄹ → 킹 크랩)"
+        autocomplete="off"
+      >
+    </div>
+  </header>
+
+  <!-- 카테고리 탭 -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-cat="all">🌟 전체</button>
+    <button class="tab" data-cat="fish">🐟 물고기</button>
+    <button class="tab" data-cat="bug">🦋 곤충</button>
+    <button class="tab" data-cat="sea">🦑 해산물</button>
+    <button class="tab" data-cat="art">🖼️ 미술품</button>
+    <button class="tab" data-cat="fossil">🦴 화석</button>
+    <button class="tab" data-cat="diy">🔨 DIY 레시피</button>
+  </nav>
+
+  <!-- 메인 그리드 -->
+  <main class="main">
+    <div class="result-count" id="resultCount"></div>
+    <div class="grid" id="grid"></div>
+
+    <!-- 검색 결과 없음 -->
+    <div class="empty" id="empty" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-text">검색 결과가 없어요</div>
+      <div style="margin-top:8px; opacity:0.8; font-size:13px">다른 키워드로 검색해보세요</div>
+    </div>
+  </main>
+
+  <!-- 상세 정보 모달 -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <div class="modal-handle"></div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
